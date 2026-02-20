@@ -1,5 +1,4 @@
 import React from 'react';
-import RocketAnimation from './RocketAnimation';
 
 const Hero = () => {
     return (
@@ -16,7 +15,6 @@ const Hero = () => {
                     View Resume
                 </a>
             </div>
-            <RocketAnimation />
         </section>
     );
 };

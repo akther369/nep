@@ -5,7 +5,6 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Certifications from './components/Certifications';
-import RocketAnimation from './components/RocketAnimation';
 import Contact from './components/Contact';
 
 function App() {
