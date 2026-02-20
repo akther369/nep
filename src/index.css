@@ -141,7 +141,7 @@ img {
 
 .hero-title {
   font-size: clamp(3rem, 8vw, 6rem);
-  /* Reduced max size */
+  /* Desktop default */
   line-height: 1;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
@@ -515,30 +515,67 @@ img {
 }
 
 @media (max-width: 768px) {
+
+  /* Fix Mobile Sidebar to be a horizontal top bar */
   .sidebar {
-    width: 60px;
-    padding: 20px 10px;
+    width: 100%;
+    height: 60px;
+    padding: 0 20px;
+    flex-direction: row;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-color);
+    /* Ensure it has a background */
+  }
+
+  .nav {
+    writing-mode: horizontal-tb;
+    /* Reset from vertical */
+    transform: none;
+    /* Reset rotation */
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 15px;
   }
 
   .main-content {
-    margin-left: 60px;
+    margin-left: 0;
+    padding-top: 60px;
+    /* Account for fixed top bar */
   }
 
   .nav-link {
     font-size: 0;
-    /* Hide text on mobile, keep icons if added, or rely on distinct sections */
+    /* Hide text on mobile, keep dots */
   }
 
   .nav-link::before {
     content: '';
-    /* Ideally icons here, but for now just dots or small indicators */
-    display: block;
-    width: 10px;
-    height: 10px;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
     background: var(--text-color);
     border-radius: 50%;
-    margin: 0 auto;
+    opacity: 0.5;
   }
+
+  .nav-link:hover::before {
+    opacity: 1;
+    background: var(--accent-color);
+  }
+
+  /* Fix Hero text overflow */
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    /* Make font slightly smaller on mobile to fit "MARKETING" */
+    word-break: keep-all;
+    /* Try to keep words together */
+    hyphens: none;
+  }
+
 
   /* Certifications */
   .certs-grid {
